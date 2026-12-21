@@ -1,0 +1,149 @@
+{% extends "accounts/base.html" %}
+{% block title %}Inventario general | InventarioDIE{% endblock %}
+{% block content %}
+<main class="app-shell">
+    {% include "accounts/sidebar.html" with active="dashboard" %}
+    <section class="main-content">
+        <header class="topbar">
+            <div class="page-heading">
+                <h1>Inventario general</h1>
+                <p>Resumen de existencias y actividad</p>
+            </div>
+            <div class="topbar-actions">
+                <label class="search-control" aria-label="Buscar artículos">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                        <path d="m15.4 15.4 4.1 4.1"></path>
+                    </svg>
+                    <input id="inventory-search" type="search" aria-label="Buscar artículos" placeholder="Buscar artículos" autocomplete="off">
+                </label>
+                <button class="icon-button notification-button" type="button" aria-label="Notificaciones" disabled>
+                    <span aria-hidden="true"></span>
+                </button>
+                <button class="primary-button add-item-button" type="button" disabled title="La gestión de artículos aún no está disponible">
+                    <span aria-hidden="true">+</span>
+                    Nuevo artículo
+                </button>
+            </div>
+        </header>
+
+        <section class="metric-grid" aria-label="Resumen del inventario">
+            <article class="metric-card">
+                <div class="metric-label">
+                    <h2>Artículos registrados</h2>
+                    <span class="metric-icon metric-icon-blue" aria-hidden="true">01</span>
+                </div>
+                <div class="metric-value-row">
+                    <p class="metric-value">1,248</p>
+                    <span class="metric-note note-blue">+8.2% este mes</span>
+                </div>
+            </article>
+            <article class="metric-card">
+                <div class="metric-label">
+                    <h2>Stock bajo</h2>
+                    <span class="metric-icon metric-icon-amber" aria-hidden="true">02</span>
+                </div>
+                <div class="metric-value-row">
+                    <p class="metric-value">18</p>
+                    <span class="metric-note note-amber">Requieren atención</span>
+                </div>
+            </article>
+            <article class="metric-card">
+                <div class="metric-label">
+                    <h2>Categorías activas</h2>
+                    <span class="metric-icon metric-icon-green" aria-hidden="true">03</span>
+                </div>
+                <div class="metric-value-row">
+                    <p class="metric-value">12</p>
+                    <span class="metric-note note-green">En 4 ubicaciones</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="inventory-section" aria-labelledby="recent-items-title">
+            <div class="section-heading">
+                <div class="section-title-group">
+                    <h2 id="recent-items-title">Artículos recientes</h2>
+                    <span id="inventory-count" class="item-count">5</span>
+                </div>
+                <span class="inventory-link">Ver inventario completo <span aria-hidden="true">→</span></span>
+            </div>
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Artículo</th>
+                                <th scope="col">Categoría</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-rows">
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Laptop Dell Latitude 5440</span><span class="item-sku">SKU-TEC-0018</span></td>
+                                <td>Cómputo</td>
+                                <td>Almacén A</td>
+                                <td class="quantity-cell">24 unidades</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Cable HDMI 2 m</span><span class="item-sku">SKU-ACC-0042</span></td>
+                                <td>Accesorios</td>
+                                <td>Almacén B</td>
+                                <td class="quantity-cell">6 unidades</td>
+                                <td><span class="status-badge status-low">Stock bajo</span></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Monitor LG 24”</span><span class="item-sku">SKU-TEC-0021</span></td>
+                                <td>Cómputo</td>
+                                <td>Almacén A</td>
+                                <td class="quantity-cell">18 unidades</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Mouse Logitech M185</span><span class="item-sku">SKU-ACC-0011</span></td>
+                                <td>Accesorios</td>
+                                <td>Almacén C</td>
+                                <td class="quantity-cell">32 unidades</td>
+                                <td><span class="status-badge status-available">Disponible</span></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Teclado mecánico</span><span class="item-sku">SKU-ACC-0036</span></td>
+                                <td>Accesorios</td>
+                                <td>Almacén B</td>
+                                <td class="quantity-cell">3 unidades</td>
+                                <td><span class="status-badge status-low">Stock bajo</span></td>
+                            </tr>
+                            <tr id="inventory-empty-row" hidden>
+                                <td class="empty-state" colspan="5">No se encontraron artículos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+<script>
+    const inventorySearch = document.getElementById("inventory-search");
+    const inventoryRows = Array.from(document.querySelectorAll("[data-inventory-row]"));
+    const inventoryCount = document.getElementById("inventory-count");
+    const inventoryEmptyRow = document.getElementById("inventory-empty-row");
+
+    inventorySearch.addEventListener("input", () => {
+        const query = inventorySearch.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+
+        inventoryRows.forEach((row) => {
+            const matches = row.textContent.toLocaleLowerCase().includes(query);
+            row.hidden = !matches;
+            if (matches) visibleCount += 1;
+        });
+
+        inventoryCount.textContent = visibleCount;
+        inventoryEmptyRow.hidden = visibleCount !== 0;
+    });
+</script>
+{% endblock %}

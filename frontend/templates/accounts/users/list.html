@@ -1,0 +1,75 @@
+{% extends "accounts/shared/base.html" %}
+{% load static %}
+{% block title %}Usuarios | InventarioDIE{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'accounts/css/pages/users.css' %}">{% endblock %}
+{% block content %}
+<main class="app-shell app-shell-users">
+    {% include "accounts/shared/sidebar.html" with active="users" %}
+    <section class="users-page">
+        <header class="users-heading">
+            <h1>Usuarios registrados</h1>
+        </header>
+        <label class="users-search" aria-label="Buscar usuarios">
+            <span class="search-icon-placeholder" aria-hidden="true"></span>
+            <input id="users-search" type="search" placeholder="Buscar por nombre o correo" autocomplete="off">
+        </label>
+        <p class="users-summary">
+            Todos los usuarios <span id="users-count">{{ users|length|stringformat:"02d" }}</span> cuentas
+        </p>
+        <div class="users-table-card">
+            <div class="table-wrap">
+                <table class="users-table">
+                    <colgroup>
+                        <col class="column-user">
+                        <col class="column-username">
+                        <col class="column-email">
+                        <col class="column-date">
+                        <col class="column-role">
+                        <col class="column-status">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Nombre de usuario</th>
+                            <th scope="col">Correo electrónico</th>
+                            <th scope="col">Fecha de registro</th>
+                            <th scope="col">Rol</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr data-user-row>
+                            <td>
+                                <div class="user-name">
+                                    <span class="avatar" aria-hidden="true"></span>
+                                    <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                </div>
+                            </td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email|default:"-" }}</td>
+                            <td>{{ user.date_joined|date:"d M Y" }}</td>
+                            <td>{% if user.is_staff %}Administrador{% else %}Usuario{% endif %}</td>
+                            <td>
+                                {% if user.is_active %}
+                                <span class="status-badge status-active">Activo</span>
+                                {% else %}
+                                <span class="status-badge status-inactive">Inactivo</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr class="users-empty-row"><td colspan="6" class="empty-state">No hay usuarios registrados.</td></tr>
+                        {% endfor %}
+                        <tr id="users-no-results" hidden><td colspan="6" class="empty-state">No se encontraron usuarios.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <p class="users-footnote" data-users-footnote>
+            Mostrando {{ users|length }} de {{ users|length }} cuentas · La búsqueda y las acciones se conectan al flujo de usuarios.
+        </p>
+    </section>
+</main>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'accounts/js/pages/users.js' %}" defer></script>{% endblock %}

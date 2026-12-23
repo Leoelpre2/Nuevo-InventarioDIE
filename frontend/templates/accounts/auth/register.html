@@ -1,0 +1,38 @@
+{% extends "accounts/shared/base.html" %}
+{% load static %}
+{% block title %}Registro | InventarioDIE{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'accounts/css/pages/auth.css' %}">{% endblock %}
+{% block content %}
+<main class="auth-page auth-register">
+    <section class="auth-card auth-card-register" aria-labelledby="register-title">
+        <div class="auth-heading">
+            <p class="eyebrow">Nueva cuenta</p>
+            <h1 id="register-title">Crear Usuario.</h1>
+        </div>
+        <form class="auth-form auth-form-register" method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="registration-fields">
+                {% for field in form %}
+                <div class="field auth-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field.as_widget }}
+                    {% if field.errors %}<div class="field-error" role="alert">{{ field.errors|striptags }}</div>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="registration-password-help" id="password-requirements">
+                <p>Usa una contraseña segura y no la compartas.</p>
+                <ul>
+                    <li>Mínimo 9 caracteres.</li>
+                    <li>Utiliza letras y números.</li>
+                </ul>
+            </div>
+            <button class="primary-button auth-submit registration-submit" type="submit">Crear cuenta</button>
+        </form>
+        <p class="auth-footer"><span>¿Ya tienes cuenta?</span> <a href="{% url 'login' %}">Iniciar sesión</a></p>
+    </section>
+</main>
+{% endblock %}

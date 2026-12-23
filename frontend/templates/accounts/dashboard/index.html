@@ -1,0 +1,98 @@
+{% extends "accounts/shared/base.html" %}
+{% load static %}
+{% block title %}Inventario general | InventarioDIE{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'accounts/css/pages/dashboard.css' %}">{% endblock %}
+{% block content %}
+<main class="app-shell app-shell-dashboard">
+    {% include "accounts/shared/sidebar.html" with active="dashboard" %}
+    <section class="dashboard-page">
+        <header class="dashboard-heading">
+            <h1>Inventario general</h1>
+            <p>Resumen de actividad</p>
+        </header>
+
+        <section class="dashboard-metrics" aria-label="Indicadores del inventario">
+            <article class="metric-card metric-card-entered">
+                <p class="metric-label">Artículos ingresados este mes</p>
+                <p class="metric-value">20</p>
+                <img
+                    class="metric-illustration metric-illustration-entered"
+                    src="{% static 'accounts/img/dashboard/items-entered.png' %}"
+                    alt=""
+                >
+            </article>
+            <article class="metric-card metric-card-removed">
+                <p class="metric-label">Artículos retirados este mes.</p>
+                <p class="metric-value">12 <span>En 4 ubicaciones</span></p>
+                <img
+                    class="metric-illustration metric-illustration-removed"
+                    src="{% static 'accounts/img/dashboard/items-removed.png' %}"
+                    alt=""
+                >
+            </article>
+        </section>
+
+        <section class="recent-items" aria-labelledby="recent-items-title">
+            <header class="recent-items-heading">
+                <div class="recent-items-title">
+                    <h2 id="recent-items-title">Artículos agregados recientemente.</h2>
+                    <span class="item-count">5</span>
+                </div>
+                <span class="inventory-link">Ver inventario completo <span aria-hidden="true">→</span></span>
+            </header>
+            <div class="dashboard-table-card">
+                <div class="table-wrap">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre del artículo</th>
+                                <th scope="col">Proveedor</th>
+                                <th scope="col">Obra</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Fecha de ingreso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Laptop Dell Latitude 5440</span><span class="item-sku">SKU-TEC-0018</span></td>
+                                <td>Crestron.</td>
+                                <td>Casa California</td>
+                                <td class="quantity-cell">24 unidades</td>
+                                <td></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Cable HDMI 2 m</span><span class="item-sku">SKU-ACC-0042</span></td>
+                                <td>Dienet</td>
+                                <td>Ajijic.</td>
+                                <td class="quantity-cell">6 unidades</td>
+                                <td></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Monitor LG 24”</span><span class="item-sku">SKU-TEC-0021</span></td>
+                                <td>Cómputo</td>
+                                <td>Almacén A</td>
+                                <td class="quantity-cell">18 unidades</td>
+                                <td></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Mouse Logitech M185</span><span class="item-sku">SKU-ACC-0011</span></td>
+                                <td>Accesorios</td>
+                                <td>Almacén C</td>
+                                <td class="quantity-cell">32 unidades</td>
+                                <td></td>
+                            </tr>
+                            <tr data-inventory-row>
+                                <td><span class="item-name">Teclado mecánico</span><span class="item-sku">SKU-ACC-0036</span></td>
+                                <td>Accesorios</td>
+                                <td>Almacén B</td>
+                                <td class="quantity-cell">3 unidades</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+{% endblock %}

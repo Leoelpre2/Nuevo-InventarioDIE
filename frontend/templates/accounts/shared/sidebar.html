@@ -1,0 +1,52 @@
+{% load static %}
+<aside class="sidebar{% if active == 'dashboard' %} sidebar-dashboard{% endif %}" data-active="{{ active }}">
+    <a class="sidebar-logo" href="{% url 'dashboard' %}" aria-label="InventarioDIE, resumen">
+        <img src="{% static 'accounts/img/logo-inventariodie.jpeg' %}" alt="">
+    </a>
+    <nav class="sidebar-navigation" aria-label="Navegación principal">
+        <p class="nav-label">MENÚ</p>
+        <div class="nav-menu">
+            <a class="nav-item{% if active == 'dashboard' %} active{% endif %}" href="{% url 'dashboard' %}">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Resumen</span>
+            </a>
+            <span class="nav-item nav-item-disabled" aria-disabled="true">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Inventario</span>
+            </span>
+            <a class="nav-item{% if active == 'product_entry' %} active{% endif %}" href="{% url 'product_entry' %}">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Registrar artículos</span>
+            </a>
+            {% if active != 'dashboard' %}
+            <a class="nav-item{% if active == 'users' %} active{% endif %}" href="{% url 'users' %}">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Usuarios</span>
+            </a>
+            {% endif %}
+            <span class="nav-item nav-item-disabled" aria-disabled="true">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Configuración</span>
+            </span>
+        </div>
+    </nav>
+    <div class="sidebar-bottom">
+        {% if active == 'dashboard' %}
+        <div class="profile-card profile-card-dashboard">
+            <span class="profile-copy">
+                <span class="profile-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+                <span class="profile-role">{% if request.user.is_staff %}Administrador{% else %}Usuario{% endif %}</span>
+            </span>
+        </div>
+        {% else %}
+        <div class="profile-card">
+            <span class="profile-avatar" aria-hidden="true"></span>
+            <span class="profile-copy">
+                <span class="profile-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+                <span class="profile-role">{% if request.user.is_staff %}Administrador{% else %}Usuario{% endif %}</span>
+            </span>
+        </div>
+        {% endif %}
+        <a class="logout-link" href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+</aside>

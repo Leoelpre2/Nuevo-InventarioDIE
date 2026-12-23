@@ -15,7 +15,7 @@ def login_view(request):
     if request.method == 'POST' and form.is_valid():
         login(request, form.get_user())
         return redirect('dashboard')
-    return render(request, 'accounts/login.html', {'form': form})
+    return render(request, 'accounts/auth/login.html', {'form': form})
 
 
 def register_view(request):
@@ -27,18 +27,29 @@ def register_view(request):
         form.save()
         messages.success(request, 'Tu cuenta fue creada. Ya puedes iniciar sesión.')
         return redirect('login')
-    return render(request, 'accounts/register.html', {'form': form})
+    return render(request, 'accounts/auth/register.html', {'form': form})
 
 
 @login_required
 def dashboard_view(request):
-    return render(request, 'accounts/dashboard.html')
+    return render(request, 'accounts/dashboard/index.html')
 
 
 @login_required
 def users_view(request):
     users = User.objects.all().order_by('date_joined')
-    return render(request, 'accounts/users.html', {'users': users})
+    return render(request, 'accounts/users/list.html', {'users': users})
+
+
+@login_required
+def product_entry_view(request):
+    if request.method == 'POST':
+        messages.warning(
+            request,
+            'El registro de artículos todavía no está habilitado porque falta definir su almacenamiento.',
+        )
+        return redirect('product_entry')
+    return render(request, 'accounts/products/entry.html')
 
 
 @login_required

@@ -1,0 +1,75 @@
+{% extends "accounts/shared/base.html" %}
+{% load static %}
+{% block title %}Registrar artículo | InventarioDIE{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'accounts/css/pages/products.css' %}">{% endblock %}
+{% block content %}
+<main class="app-shell app-shell-products">
+    {% include "accounts/shared/sidebar.html" with active="product_entry" %}
+    <section class="product-page">
+        <header class="product-heading">
+            <h1>Registrar artículo</h1>
+            <p>Ingresa los datos del artículo para incorporarlo al inventario.</p>
+        </header>
+
+        <form method="post" class="product-card" aria-labelledby="product-form-title">
+            {% csrf_token %}
+            <div class="product-form-column">
+                <div class="product-section-heading">
+                    <h2 id="product-form-title">Detalles del artículo</h2>
+                    <p>Los campos marcados son necesarios para el registro.</p>
+                </div>
+                <div class="product-form-fields">
+                    <div class="product-fields">
+                        <div class="field">
+                            <label for="product-name">Nombre del artículo</label>
+                            <input id="product-name" name="name" type="text" placeholder="Ej. Laptop Dell Latitude 5440" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="product-sku">Código / SKU</label>
+                            <input id="product-sku" name="sku" type="text" placeholder="Ej. SKU-TEC-0018" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="product-category">Categoría</label>
+                            <input id="product-category" name="category" type="text" placeholder="Selecciona una categoría" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="product-provider">Proveedor</label>
+                            <input id="product-provider" name="provider" type="text" placeholder="Nombre del proveedor" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="product-location">Obra o ubicación</label>
+                            <input id="product-location" name="location" type="text" placeholder="Selecciona una ubicación" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="product-quantity">Cantidad</label>
+                            <input id="product-quantity" name="quantity" type="number" min="1" placeholder="Ingresa la cantidad">
+                        </div>
+                        <div class="field">
+                            <label for="product-entry-date">Fecha de ingreso</label>
+                            <input id="product-entry-date" name="entry_date" type="text" placeholder="DD / MM / AAAA">
+                        </div>
+                    </div>
+                    <div class="field product-notes">
+                        <label for="product-description">Descripción o notas (opcional)</label>
+                        <textarea id="product-description" name="description" rows="3" placeholder="Agrega características, condición o información útil del artículo."></textarea>
+                    </div>
+                    <p class="product-form-note">* Verifica el código, la cantidad y la ubicación antes de guardar.</p>
+                </div>
+            </div>
+            <aside class="product-image-panel">
+                <h2>Imagen del artículo</h2>
+                <div class="product-image-placeholder" role="img" aria-label="Espacio reservado para una imagen del artículo"></div>
+                <p>Área reservada para agregar una imagen.</p>
+                <div class="product-tip">
+                    <strong>Sugerencia</strong>
+                    <span>Usa un nombre claro y una referencia única para facilitar la búsqueda.</span>
+                </div>
+            </aside>
+            <div class="product-actions">
+                <a class="secondary-button" href="{% url 'dashboard' %}">Cancelar</a>
+                <button class="primary-button product-submit" type="submit" disabled title="El guardado de artículos aún no está disponible">Guardar artículo</button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

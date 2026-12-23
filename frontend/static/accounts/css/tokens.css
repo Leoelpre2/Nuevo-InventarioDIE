@@ -1,0 +1,45 @@
+:root {
+    --navy: #00223b;
+    --navy-soft: #202b3c;
+    --red: #d30002;
+    --red-dark: #b90002;
+    --text: #202b3c;
+    --muted: #68738a;
+    --placeholder: #929bad;
+    --border: #e5e9f0;
+    --input-border: #d7dee8;
+    --surface: #fff;
+    --background: #f4f6fa;
+    --green: #17834b;
+    --green-tint: #eaf8ef;
+    --inactive: #f1f2f5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    background: var(--background);
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}

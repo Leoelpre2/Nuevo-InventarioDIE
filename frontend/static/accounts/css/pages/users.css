@@ -1,0 +1,232 @@
+.users-page {
+    min-width: 0;
+    min-height: 1024px;
+    padding: 30px 34px 24px;
+    background: var(--background);
+}
+
+.users-heading h1 {
+    height: 56px;
+    margin: 0;
+    color: var(--navy);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -.03em;
+}
+
+.users-search {
+    display: flex;
+    width: 350px;
+    height: 48px;
+    align-items: center;
+    gap: 14px;
+    margin-top: 42px;
+    padding: 0 13px;
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    background: #fff;
+}
+
+.search-icon-placeholder {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+}
+
+.users-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 13px;
+}
+
+.users-search input::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+.users-search:focus-within {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(211, 0, 2, .1);
+}
+
+.users-summary {
+    height: 28px;
+    margin: 29px 0 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.users-summary span {
+    margin-left: 8px;
+}
+
+.users-table-card {
+    width: 100%;
+    height: 600px;
+    margin-top: 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.users-table {
+    width: 1124px;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.users-table .column-user { width: 240px; }
+.users-table .column-username { width: 190px; }
+.users-table .column-email { width: 300px; }
+.users-table .column-date { width: 180px; }
+.users-table .column-role { width: 110px; }
+.users-table .column-status { width: 104px; }
+
+.users-table th,
+.users-table td {
+    padding: 0 13px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.users-table th {
+    height: 52px;
+    color: #fff;
+    background: var(--navy);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 13px;
+    text-transform: uppercase;
+}
+
+.users-table th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.users-table th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.users-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--border);
+}
+
+.users-table tbody tr[data-user-row] {
+    height: 78px;
+}
+
+.users-table td {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--background);
+}
+
+.status-badge {
+    display: inline-flex;
+    width: 78px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-active {
+    color: var(--green);
+    background: var(--green-tint);
+}
+
+.status-inactive {
+    color: var(--muted);
+    background: var(--inactive);
+}
+
+.users-footnote {
+    margin: 28px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+@media (max-width: 1100px) {
+    .users-page {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    .users-page {
+        min-height: auto;
+        padding: 28px 20px;
+    }
+
+    .users-heading h1 {
+        height: auto;
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .users-search {
+        max-width: 100%;
+        margin-top: 28px;
+    }
+
+    .users-summary {
+        margin-top: 24px;
+    }
+
+    .users-table-card {
+        height: auto;
+        min-height: 400px;
+    }
+
+    .users-footnote {
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .users-page {
+        padding: 24px 16px;
+    }
+
+    .users-heading h1 {
+        font-size: 30px;
+    }
+}
